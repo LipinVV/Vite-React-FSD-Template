@@ -1,3 +1,3 @@
 export const LoginPage = () => {
-    return <section>LoginPage</section>
+  return <section>LoginPage</section>
 }

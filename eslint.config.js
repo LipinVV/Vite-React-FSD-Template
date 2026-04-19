@@ -1,6 +1,7 @@
 import js from '@eslint/js'
 import tseslint from 'typescript-eslint'
 import importPlugin from 'eslint-plugin-import'
+import prettierConfig from 'eslint-config-prettier'
 import boundaries from 'eslint-plugin-boundaries'
 
 export default [
@@ -12,12 +13,13 @@ export default [
 
     plugins: {
       import: importPlugin,
-      boundaries
+      boundaries,
+      prettierConfig,
     },
 
     settings: {
       'import/resolver': {
-        typescript: {}
+        typescript: {},
       },
 
       'boundaries/include': ['src/**/*'],
@@ -29,8 +31,8 @@ export default [
         { type: 'widgets', pattern: 'src/widgets/**' },
         { type: 'features', pattern: 'src/features/**' },
         { type: 'entities', pattern: 'src/entities/**' },
-        { type: 'shared', pattern: 'src/shared/**' }
-      ]
+        { type: 'shared', pattern: 'src/shared/**' },
+      ],
     },
 
     rules: {
@@ -39,19 +41,47 @@ export default [
         {
           default: 'disallow',
           rules: [
-            { from: { type: 'app' }, allow: [{ to: { type: 'pages' }}, { to: { type: 'widgets' }}, { to: { type: 'features' }}, { to: { type: 'entities' }}, { to: { type: 'shared' }} ] },
-            { from: { type: 'pages' }, allow: [{ to: { type: 'widgets' }}, { to: { type: 'features' }}, { to: { type: 'entities' }}, { to: { type: 'shared' }} ] },
-            { from: { type: 'widgets' }, allow: [{ to: { type: 'features' }}, { to: { type: 'entities' }}, { to: { type: 'shared' }} ] },
-            { from: { type: 'features' }, allow: [{ to: { type: 'entities' }}, { to: { type: 'shared' }} ] },
-            { from: { type: 'entities' }, allow: [{ to: { type: 'shared' }} ] },
-            { from: { type: 'shared' }, allow: [{ to: { type: 'shared' }} ] }
-          ]
-        }
+            {
+              from: { type: 'app' },
+              allow: [
+                { to: { type: 'pages' } },
+                { to: { type: 'widgets' } },
+                { to: { type: 'features' } },
+                { to: { type: 'entities' } },
+                { to: { type: 'shared' } },
+              ],
+            },
+            {
+              from: { type: 'pages' },
+              allow: [
+                { to: { type: 'widgets' } },
+                { to: { type: 'features' } },
+                { to: { type: 'entities' } },
+                { to: { type: 'shared' } },
+              ],
+            },
+            {
+              from: { type: 'widgets' },
+              allow: [
+                { to: { type: 'features' } },
+                { to: { type: 'entities' } },
+                { to: { type: 'shared' } },
+              ],
+            },
+            {
+              from: { type: 'features' },
+              allow: [{ to: { type: 'entities' } }, { to: { type: 'shared' } }],
+            },
+            { from: { type: 'entities' }, allow: [{ to: { type: 'shared' } }] },
+            { from: { type: 'shared' }, allow: [{ to: { type: 'shared' } }] },
+          ],
+        },
       ],
 
       'import/no-internal-modules': 'off',
 
-      'import/no-cycle': ['error', { maxDepth: 1 }]
-    }
-  }
+      'import/no-cycle': ['error', { maxDepth: 1 }],
+    },
+  },
+  prettierConfig,
 ]
