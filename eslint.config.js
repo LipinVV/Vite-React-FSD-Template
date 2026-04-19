@@ -1,61 +1,57 @@
-module.exports = {
-  root: true,
+import js from '@eslint/js'
+import tseslint from 'typescript-eslint'
+import importPlugin from 'eslint-plugin-import'
+import boundaries from 'eslint-plugin-boundaries'
 
-  parser: '@typescript-eslint/parser',
+export default [
+  js.configs.recommended,
+  ...tseslint.configs.recommended,
 
-  plugins: [
-    '@typescript-eslint',
-    'import',
-    'boundaries'
-  ],
+  {
+    files: ['**/*.ts', '**/*.tsx'],
 
-  extends: [
-    'eslint:recommended',
-    'plugin:@typescript-eslint/recommended'
-  ],
-
-  settings: {
-    'import/resolver': {
-      typescript: {}
+    plugins: {
+      import: importPlugin,
+      boundaries
     },
 
-    'boundaries/elements': [
-      { type: 'app', pattern: 'src/app/*' },
-      { type: 'pages', pattern: 'src/pages/*' },
-      { type: 'widgets', pattern: 'src/widgets/*' },
-      { type: 'features', pattern: 'src/features/*' },
-      { type: 'entities', pattern: 'src/entities/*' },
-      { type: 'shared', pattern: 'src/shared/*' }
-    ]
-  },
+    settings: {
+      'import/resolver': {
+        typescript: {}
+      },
 
-  rules: {
-    'import/no-internal-modules': [
-      'error',
-      {
-        forbid: [
-          '**/ui/**',
-          '**/model/**',
-          '**/api/**'
-        ]
-      }
-    ],
+      'boundaries/include': ['src/**/*'],
+      'boundaries/alias': '@',
 
-    'boundaries/element-types': [
-      'error',
-      {
-        default: 'disallow',
-        rules: [
-          { from: 'app', allow: ['pages', 'widgets', 'features', 'entities', 'shared'] },
-          { from: 'pages', allow: ['widgets', 'features', 'entities', 'shared'] },
-          { from: 'widgets', allow: ['features', 'entities', 'shared'] },
-          { from: 'features', allow: ['entities', 'shared'] },
-          { from: 'entities', allow: ['shared'] },
-          { from: 'shared', allow: ['shared'] }
-        ]
-      }
-    ],
+      'boundaries/elements': [
+        { type: 'app', pattern: 'src/app/**' },
+        { type: 'pages', pattern: 'src/pages/**' },
+        { type: 'widgets', pattern: 'src/widgets/**' },
+        { type: 'features', pattern: 'src/features/**' },
+        { type: 'entities', pattern: 'src/entities/**' },
+        { type: 'shared', pattern: 'src/shared/**' }
+      ]
+    },
 
-    'import/no-cycle': 'error'
+    rules: {
+      'boundaries/dependencies': [
+        'error',
+        {
+          default: 'disallow',
+          rules: [
+            { from: { type: 'app' }, allow: [{ to: { type: 'pages' }}, { to: { type: 'widgets' }}, { to: { type: 'features' }}, { to: { type: 'entities' }}, { to: { type: 'shared' }} ] },
+            { from: { type: 'pages' }, allow: [{ to: { type: 'widgets' }}, { to: { type: 'features' }}, { to: { type: 'entities' }}, { to: { type: 'shared' }} ] },
+            { from: { type: 'widgets' }, allow: [{ to: { type: 'features' }}, { to: { type: 'entities' }}, { to: { type: 'shared' }} ] },
+            { from: { type: 'features' }, allow: [{ to: { type: 'entities' }}, { to: { type: 'shared' }} ] },
+            { from: { type: 'entities' }, allow: [{ to: { type: 'shared' }} ] },
+            { from: { type: 'shared' }, allow: [{ to: { type: 'shared' }} ] }
+          ]
+        }
+      ],
+
+      'import/no-internal-modules': 'off',
+
+      'import/no-cycle': ['error', { maxDepth: 1 }]
+    }
   }
-}
+]

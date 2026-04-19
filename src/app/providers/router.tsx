@@ -1,6 +1,8 @@
 import { createBrowserRouter } from 'react-router-dom'
-import {LoginPage} from "@pages/login";
+import { LoginPage } from "@pages/login";
+import { Home } from "@pages/home";
 
 export const router = createBrowserRouter([
-    { path: '/', element: <LoginPage /> },
+    { path: '/', element: <Home /> },
+    { path: '/login', element: <LoginPage /> },
 ])
